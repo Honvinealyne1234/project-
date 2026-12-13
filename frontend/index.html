@@ -4,7 +4,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Loan Bank</title>
+    <title>Bank Loan Management System</title>
+    <meta name="description" content="Manage loan products, applications, documents, and repayments.">
+    <meta name="theme-color" content="#163b68">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Bank Loan Management System">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet">
@@ -780,13 +788,54 @@
         @media(prefers-reduced-motion:reduce){.visual-kicker i{animation:none}.auth-card .full span{transition:none}}
         /* Keep the authentication pages calm and easy to scan. */
         .auth-visual{background:#163b68}.auth-brand-light .logo{background:#dbeafe;color:#1e3a5f}.auth-visual-copy h2 em{color:#a9c9f5}.visual-kicker{color:#b7cff0}.auth-visual-foot{color:#afc4e2}.auth-visual:before,.visual-orbit,.visual-currency{display:none}.auth-visual-copy{padding:3rem 0}.visual-kicker{letter-spacing:.1em}.auth-visual-copy h2{font-size:clamp(2.5rem,4.5vw,3.8rem);letter-spacing:-.055em}.auth-visual-copy>p{max-width:350px;color:#d2def0}.money-card{transform:none;background:#204b7c;border-color:#ffffff25;box-shadow:none;backdrop-filter:none;border-radius:12px}.money-card-top,.money-card-bottom{color:#d0def1}.money-chip{color:#c3dcff;border-color:#ffffff40}.money-amount{font-size:1.2rem}.money-arrow{border-radius:7px;background:#d4e5ff;color:#1b477b}.auth-panel{background:#f7f9fc}.auth-heading .eyebrow{color:#3976bd}.auth-heading h1{letter-spacing:-.04em}.auth-card label{color:#344256}.auth-card input,.password-field{border-radius:8px;border-color:#dce4ef}.auth-card input:focus,.password-field:focus-within{border-color:#5289d1;box-shadow:0 0 0 3px #3478d418}.password-toggle{color:#3976bd}.auth-card .full{border-radius:8px;background:#2563ab;box-shadow:none}.auth-card .full:hover{background:#1f5596;box-shadow:none}.auth-switch strong{color:#2563ab}.auth-footnote{border-top:0;padding-top:.15rem}.auth-footnote span{color:#3976bd}.auth-copyright{margin-top:1.1rem}
+        /* Final layout and interaction refinements for sign in and registration. */
+        .auth-page{min-height:100dvh;grid-template-columns:minmax(360px,.88fr) minmax(440px,1.12fr)}
+        .auth-visual,.auth-panel{min-height:100dvh}
+        .auth-visual{padding:clamp(2rem,5vw,4rem)}
+        .auth-visual-copy{width:min(100%,480px);padding:2rem 0}
+        .auth-visual-copy h2{max-width:10ch;text-wrap:balance}
+        .auth-panel{padding:clamp(1.5rem,5vw,4rem)}
+        .auth{width:min(100%,400px)}
+        .auth-heading h1{font-size:clamp(1.8rem,3vw,2.25rem);line-height:1.2}
+        .auth-card label{margin:1rem 0 .4rem;font-size:.8rem}
+        .auth-card input,.password-field{min-height:50px}
+        .password-field input{min-height:48px}
+        .auth-card .full{min-height:50px;margin-top:1rem;font-size:.9rem;font-weight:650}
+        .auth-card input:focus-visible,.password-field:focus-within,.password-toggle:focus-visible,.auth-switch:focus-visible,.auth-card .full:focus-visible{outline:3px solid #2563ab55;outline-offset:2px}
+        .auth-switch{min-height:44px}
+        .auth-error:not(:empty){padding:.55rem .7rem;border-radius:7px;background:#fff1f1}
+        @media(max-width:850px){.auth-page{grid-template-columns:minmax(280px,.82fr) minmax(360px,1.18fr)}.auth-visual{padding:2rem}.auth-panel{padding:1.5rem}}
+        @media(max-width:680px){.auth-page{min-height:100dvh}.auth-panel{min-height:100dvh;padding:1.5rem 1.15rem}.auth-brand-mobile{margin-bottom:2rem}.auth-heading{text-align:left}.auth-heading h1{font-size:1.9rem}.auth-copyright{margin-top:1.25rem}}
+        @media(max-height:720px) and (min-width:681px){.auth-visual-copy{padding:1rem 0}.money-card{margin:1.25rem 0 .75rem}.auth-heading{margin-bottom:1.1rem}.auth-copyright{margin-top:.75rem}}
+        @media(prefers-reduced-motion:reduce){.auth-card .full span{transition:none}}
+        .pwa-install{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:9000;display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.65rem .95rem;border:1px solid #ffffff30;border-radius:999px;background:#163b68;color:#fff;font:600 .82rem Inter,system-ui,sans-serif;box-shadow:0 8px 24px #10233b2b;cursor:pointer}
+        .pwa-install[hidden]{display:none}
+        .pwa-install:hover{background:#1e4e82;transform:translateY(-1px)}
+        .pwa-install:focus-visible{outline:3px solid #5289d1;outline-offset:3px}
+        .pwa-install svg{width:17px;height:17px;flex:none}
+        .pwa-update{bottom:4.5rem;background:#fff;color:#163b68;border-color:#d6e1ef}
+        .pwa-update:hover{background:#edf4fd}
+        .pwa-update svg{transform:rotate(0)}
+        @media(max-width:680px){.pwa-install{right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));min-height:42px}}
+        @media(max-width:680px){.pwa-update{bottom:4.1rem}}
+        @media(prefers-reduced-motion:reduce){.pwa-install{transition:none}.pwa-install:hover{transform:none}}
     </style>
 </head>
 
 <body>
     <div id="app"></div>
     <div id="toast" role="status"></div>
+    <button id="installApp" class="pwa-install" type="button" aria-label="Install Loan Bank app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></svg>
+        <span>Install app</span>
+    </button>
+    <button id="updateApp" class="pwa-install pwa-update" type="button" aria-label="Update the app" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg>
+        <span>Update available</span>
+    </button>
+    <script src="/config.js"></script>
     <script src="app.js"></script>
+    <script src="pwa.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,7 @@
+.env
+.env.*
+backend/
+frontend/app.backup*.js
+frontend/app.before-dashboard.js
+node_modules/
+**/node_modules/

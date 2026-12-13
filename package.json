@@ -1,4 +1,9 @@
 {
+  "name": "bank-loan-frontend",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-frontend.mjs"
+  },
   "dependencies": {
     "cors": "^2.8.6"
   }
