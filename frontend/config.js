@@ -1,2 +1,3 @@
 // Local development API. The deployment build replaces this with VITE_API_URL.
-window.LOAN_API_BASE = window.LOAN_API_BASE || 'http://localhost:5000/api';
+// API base URL for the deployed backend on Render.
+window.LOAN_API_BASE = window.LOAN_API_BASE || 'https://loan-bank-ox45.onrender.com/api';
