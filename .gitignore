@@ -5,3 +5,4 @@ dist/
 !.env.example
 backend/uploads/*
 !backend/uploads/.gitkeep
+.env
